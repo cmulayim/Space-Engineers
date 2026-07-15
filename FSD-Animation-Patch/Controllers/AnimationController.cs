@@ -1,7 +1,9 @@
-﻿using Sandbox.Game.Entities;
-using SpaceEngineers.Game.EntityComponents.Blocks;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Sandbox.Game.Entities;
+using SpaceEngineers.Game.EntityComponents.Blocks;
+using VRage.Game.Entity;
 
 namespace FSD_Animation_Patch
 {
@@ -154,6 +156,25 @@ namespace FSD_Animation_Patch
             }
 
             Logger.Log($"Found {rotators.Count} rotating components.");
+        }
+
+        private static MyEntitySubpart FindSubpart(MyEntity entity, string name)
+        {
+            if (entity?.Subparts == null)
+                return null;
+
+            foreach (var pair in entity.Subparts)
+            {
+                if (pair.Key.Equals(name, StringComparison.OrdinalIgnoreCase))
+                    return pair.Value;
+
+                var child = FindSubpart(pair.Value, name);
+
+                if (child != null)
+                    return child;
+            }
+
+            return null;
         }
     }
 }
