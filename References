@@ -1,0 +1,15 @@
+Microsoft.CSharp
+Sandbox.Common
+Sandbox.Game
+SpaceEngineers.Game
+System
+System.Core
+System.Data
+System.Data.DataSetExtensions
+System.Net.Http
+System.Xml
+System.Xml.Linq
+VRage
+VRage.Game
+VRage.Library
+VRage.Math
