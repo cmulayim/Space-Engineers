@@ -23,6 +23,8 @@ namespace FSD_Animation_Patch
         private readonly Dictionary<MyRotatingSubpartComponent, MethodInfo> speedMethods =
             new Dictionary<MyRotatingSubpartComponent, MethodInfo>();
 
+        private readonly List<AnimatedSubpart> animatedSubparts = new List<AnimatedSubpart>();
+
         private bool initialized;
         private bool running;
 
@@ -95,14 +97,14 @@ namespace FSD_Animation_Patch
 
         private void Initialize()
         {
-            _subparts.Clear();
+            animatedSubparts.Clear();
 
             var cylinder1 = FindSubpart(block, "JumpDriveReskin_Cylinders1");
             var cylinder2 = FindSubpart(block, "JumpDriveReskin_Cylinders2");
 
             if (cylinder1 != null)
             {
-                _subparts.Add(new AnimatedSubpart(cylinder1));
+                animatedSubparts.Add(new AnimatedSubpart(cylinder1));
                 Logger.Log("Found subpart : JumpDriveReskin_Cylinders1");
             }
             else
@@ -112,7 +114,7 @@ namespace FSD_Animation_Patch
 
             if (cylinder2 != null)
             {
-                _subparts.Add(new AnimatedSubpart(cylinder2));
+                animatedSubparts.Add(new AnimatedSubpart(cylinder2));
                 Logger.Log("Found subpart : JumpDriveReskin_Cylinders2");
             }
             else
@@ -120,7 +122,7 @@ namespace FSD_Animation_Patch
                 Logger.Log("Subpart NOT FOUND : JumpDriveReskin_Cylinders2");
             }
 
-            Logger.Log($"Animated subparts : {_subparts.Count}");
+            Logger.Log($"Animated subparts : {animatedSubparts.Count}");
         }
 
         private static MyEntitySubpart FindSubpart(MyEntity entity, string name)
