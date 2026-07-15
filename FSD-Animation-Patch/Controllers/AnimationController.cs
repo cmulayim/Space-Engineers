@@ -95,67 +95,32 @@ namespace FSD_Animation_Patch
 
         private void Initialize()
         {
-            foreach (var component in block.Components)
+            _subparts.Clear();
+
+            var cylinder1 = FindSubpart(block, "JumpDriveReskin_Cylinders1");
+            var cylinder2 = FindSubpart(block, "JumpDriveReskin_Cylinders2");
+
+            if (cylinder1 != null)
             {
-                var rotator = component as MyRotatingSubpartComponent;
-
-                if (rotator == null)
-                    continue;
-
-                rotators.Add(rotator);
-
-                var type = rotator.GetType();
-
-                startMethods[rotator] =
-                    type.GetMethod(
-                        "Start",
-                        BindingFlags.Instance | BindingFlags.NonPublic);
-
-                stopMethods[rotator] =
-                    type.GetMethod(
-                        "Stop",
-                        BindingFlags.Instance | BindingFlags.NonPublic);
-
-                speedMethods[rotator] =
-                    type.GetMethod(
-                        "SetVariableSpeed",
-                        BindingFlags.Instance | BindingFlags.Public);
-
-                Logger.Log("Cached rotator : " + rotator.SubtypeId);
-
-                Logger.Log("Invoking Start : " + rotator.SubtypeId);
-
-                startMethods[rotator]?.Invoke(rotator, null);
-
-                Logger.Log("Start invoked");
-
-                speedMethods[rotator]?.Invoke(
-                    rotator,
-                    new object[]
-                    {
-                    BaseSpeed,
-                    BoostSpeed
-                    });
-
-                Logger.Log("Speed invoked");
-
-                Logger.Log(
-                    startMethods[rotator] != null
-                        ? "Start() cached"
-                        : "Start() NOT FOUND");
-
-                Logger.Log(
-                    stopMethods[rotator] != null
-                        ? "Stop() cached"
-                        : "Stop() NOT FOUND");
-
-                Logger.Log(
-                    speedMethods[rotator] != null
-                        ? "SetVariableSpeed() cached"
-                        : "SetVariableSpeed() NOT FOUND");
+                _subparts.Add(new AnimatedSubpart(cylinder1));
+                Logger.Log("Found subpart : JumpDriveReskin_Cylinders1");
+            }
+            else
+            {
+                Logger.Log("Subpart NOT FOUND : JumpDriveReskin_Cylinders1");
             }
 
-            Logger.Log($"Found {rotators.Count} rotating components.");
+            if (cylinder2 != null)
+            {
+                _subparts.Add(new AnimatedSubpart(cylinder2));
+                Logger.Log("Found subpart : JumpDriveReskin_Cylinders2");
+            }
+            else
+            {
+                Logger.Log("Subpart NOT FOUND : JumpDriveReskin_Cylinders2");
+            }
+
+            Logger.Log($"Animated subparts : {_subparts.Count}");
         }
 
         private static MyEntitySubpart FindSubpart(MyEntity entity, string name)
