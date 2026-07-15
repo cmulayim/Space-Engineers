@@ -4,6 +4,7 @@ using System.Reflection;
 using Sandbox.Game.Entities;
 using SpaceEngineers.Game.EntityComponents.Blocks;
 using VRage.Game.Entity;
+using VRageMath;
 
 namespace FSD_Animation_Patch
 {
@@ -52,6 +53,16 @@ namespace FSD_Animation_Patch
                 if (!running)
                 {
                     Logger.Log("Starting animation");
+
+                    foreach (var part in animatedSubparts)
+                    {
+                        part.Angle += part.Speed;
+
+                        Matrix rotation = Matrix.CreateRotationY(part.Angle);
+                        Matrix localMatrix = rotation * part.OriginalMatrix;
+
+                        part.Subpart.PositionComp.SetLocalMatrix(ref localMatrix);
+                    }
 
                     foreach (var rotator in rotators)
                     {
